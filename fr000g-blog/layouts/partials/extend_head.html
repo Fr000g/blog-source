@@ -1,0 +1,30 @@
+{{- /* Mermaid: enable per page with `mermaid: true` in front matter. */ -}}
+{{- if .Params.mermaid }}
+<style>
+.post-content pre.mermaid {
+    background: transparent;
+    text-align: center;
+    padding: 1rem 0;
+    overflow-x: auto;
+}
+</style>
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    const isDark = document.body.classList.contains('dark');
+    mermaid.initialize({ startOnLoad: true, theme: isDark ? 'dark' : 'default' });
+</script>
+{{- end }}
+
+{{- /* MathJax: enable per page with `math: true` in front matter. */ -}}
+{{- if .Params.math }}
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+{{- end }}

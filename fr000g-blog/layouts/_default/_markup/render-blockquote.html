@@ -1,0 +1,11 @@
+{{- /* GitHub-style alerts (> [!NOTE]) rendered as a labelled blockquote. */ -}}
+{{- $labels := dict "note" "注意" "tip" "提示" "important" "重要" "warning" "警告" "caution" "小心" -}}
+{{- if eq .Type "alert" -}}
+{{- $label := index $labels .AlertType | default (.AlertType | title) -}}
+{{- $text := .Text | string -}}
+{{- $text = replaceRE `^\s*<p>` "" $text 1 -}}
+<blockquote><p><strong>{{ $label }}：</strong>{{ $text | safeHTML }}</blockquote>
+{{- else -}}
+<blockquote>
+{{ .Text }}</blockquote>
+{{- end -}}

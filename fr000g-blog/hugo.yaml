@@ -5,3 +5,87 @@ title: fr000g's blog
 module:
   imports:
     - path: github.com/adityatelange/hugo-PaperMod
+
+enableRobotsTXT: true
+enableEmoji: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # required by the search page
+
+taxonomies:
+  tag: tags
+  category: categories
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false # colours come from assets/css/extended/dracula.css
+
+params:
+  env: production
+  description: "个人博客 - https://fr000g.github.com"
+  author: fr000g
+  images: ["cover.png"]
+  defaultTheme: auto
+
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: true
+
+  profileMode:
+    enabled: true
+    title: "🍺Enjoy yourself"
+    subtitle: "这里是一个分享学习、技术和热爱的地方。"
+    imageUrl: "cover.png"
+    imageWidth: 120
+    imageHeight: 120
+    buttons:
+      - name: "🛠️Tech"
+        url: "/post/tech/"
+      - name: "🏖️lifestyle"
+        url: "/post/lifestyle/"
+      - name: "Github"
+        url: "https://github.com/"
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/Fr000g"
+    - name: bilibili
+      url: "https://space.bilibili.com/12477710"
+    - name: rss
+      url: "index.xml"
+
+menu:
+  main:
+    - identifier: tech
+      name: Tech
+      url: /post/tech
+      weight: 10
+    - identifier: lifestyle
+      name: Lifestyle
+      url: /post/lifestyle
+      weight: 20
+    - identifier: archives
+      name: Archive
+      url: /archives
+      weight: 30
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 40
+    - identifier: tags
+      name: Tags
+      url: /tags/
+      weight: 50
+    - identifier: bilibili
+      name: Bilibili
+      url: https://space.bilibili.com/12477710
+      weight: 60

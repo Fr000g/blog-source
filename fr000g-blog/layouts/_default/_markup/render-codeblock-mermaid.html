@@ -1,0 +1,2 @@
+{{- /* Render ```mermaid fences as <pre class="mermaid"> for mermaid.js. */ -}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
